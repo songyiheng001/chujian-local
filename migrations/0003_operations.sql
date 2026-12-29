@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS admin_sessions (token_hash TEXT PRIMARY KEY, username TEXT NOT NULL, credential_version TEXT NOT NULL, expires_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS admin_attempts (bucket TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS job_stats (job_id TEXT PRIMARY KEY REFERENCES jobs(id), image_count INTEGER NOT NULL DEFAULT 0, caption_count INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS job_credit_refunds (job_id TEXT PRIMARY KEY REFERENCES jobs(id), reason TEXT NOT NULL, actor TEXT NOT NULL, created_at TEXT NOT NULL, claim TEXT NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS operations_audit (id TEXT PRIMARY KEY, actor TEXT NOT NULL, action TEXT NOT NULL, details TEXT NOT NULL, created_at TEXT NOT NULL);

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <base href="/">
+  <title>初见 · 本地开源版</title>
+  <link rel="stylesheet" href="photo-v2.css">
+  <link rel="stylesheet" href="sets-embed.css">
+  <link rel="stylesheet" href="photo-viewer.css">
+</head>
+<body class="unified-app">
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="shell shell-top">
+  <header class="app-topbar">
+    <div class="app-topbar-inner">
+      <a class="brand-inline" href="/" aria-label="初见本地开源版">
+        <span class="brand-mark">初</span>
+        <span class="brand-text">初见</span>
+        <span class="local-edition-tag">本地开源版</span>
+      </a>
+      <nav class="top-nav-group" aria-label="主要模块">
+        <button type="button" class="nav-link active" data-view="photo"><span data-icon="photo"></span>图片创作</button>
+        <button type="button" class="nav-link" data-view="projects"><span data-icon="grid"></span>作品与素材</button>
+      </nav>
+      <div class="topbar-right">
+        <button type="button" class="top-util-btn config-status-btn" id="configStatusBtn" data-action="open-config">
+          <span class="config-dot" id="configDot" aria-hidden="true"></span>
+          <span id="configStatusLabel">设置 API Key</span>
+        </button>
+        <div class="language-switch" role="group" aria-label="界面语言">
+          <button type="button" data-language="en" data-i18n-skip lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-language="zh" data-i18n-skip lang="zh-CN" aria-pressed="true">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+    <div id="localKeyBanner" class="local-key-banner" role="status" hidden></div>
+    <span id="crumb" hidden>图片创作</span>
+    <main id="app" class="main" aria-busy="true"><section class="empty"><h1>正在载入本地工作台</h1><p>所有照片与作品均保存在你的本地硬盘中。</p></section></main>
+  </div>
+</div>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeDialog" aria-label="关闭弹窗">×</button></div><div id="dialogContent"></div><div id="dialogActions" class="dialog-actions"></div></dialog>
+<dialog id="setsDialog" class="sets-dialog"><header class="dialog-head"><h2 id="setsDialogTitle"></h2><button class="icon-button" type="button" data-action="close-dialog" aria-label="关闭弹窗">×</button></header><div id="setsDialogBody" class="dialog-body"></div><footer id="setsDialogFooter" class="dialog-footer"></footer></dialog>
+<input id="photoUpload" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<input id="setsPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<script type="module" src="photo-v2.js"></script>
+</body>
+</html>

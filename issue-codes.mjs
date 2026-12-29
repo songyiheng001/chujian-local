@@ -1,0 +1,12 @@
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {createSqliteStore} from './sqlite-store.mjs';
+import {issueCodes} from './access.mjs';
+const count=Number(process.argv[2]||1),credits=Number(process.argv[3]||1);
+await mkdir(new URL('./.runtime/',import.meta.url),{recursive:true});
+const db=createSqliteStore(new URL('./.runtime/chujian.sqlite',import.meta.url));
+await db.exec(await readFile(new URL('./migrations/0001_initial.sql',import.meta.url),'utf8'));
+await db.exec(await readFile(new URL('./migrations/0006_code_originals.sql',import.meta.url),'utf8'));
+const codes=await issueCodes(db,count,credits,{storeOriginals:true});
+const output=new URL(`./.runtime/兑换码-${Date.now()}.txt`,import.meta.url);
+await writeFile(output,codes.map(code=>`${code}\t${credits} 次`).join('\n'),{mode:0o600});
+db.close();console.log('已生成本地兑换码，保存在：'+output.pathname);

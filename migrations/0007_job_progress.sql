@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS job_progress (
+  job_id TEXT PRIMARY KEY REFERENCES jobs(id),
+  pack TEXT NOT NULL,
+  phase TEXT NOT NULL,
+  completed INTEGER NOT NULL DEFAULT 0 CHECK(completed BETWEEN 0 AND 3),
+  total INTEGER NOT NULL DEFAULT 3 CHECK(total = 3),
+  updated_at TEXT NOT NULL
+);
